@@ -90,3 +90,17 @@ model RoleMenu {
   roleId String
   menuId String
 }
+
+model ProductCategory {
+  id          String             @id @default(cuid())
+  name        String
+  level       Int
+  parentId    String?
+  sort        Int                @default(0)
+  status      String             @db.Char(1) @default("0")
+  description String?
+  children    ProductCategory[]  @relation("CategoryChildren")
+  parent      ProductCategory?   @relation("CategoryChildren", fields: [parentId], references: [id], onDelete: Cascade)
+  createdAt   DateTime           @default(now())
+  updatedAt   DateTime           @updatedAt
+}

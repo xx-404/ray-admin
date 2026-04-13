@@ -111,9 +111,8 @@ function Index(
       case "Select":
         return (
           <Select
-            {...field}
             onValueChange={field.onChange}
-            defaultValue={field.value}
+            value={field.value ?? undefined}
             disabled={item.disabled}
           >
             <SelectTrigger className="w-full">
@@ -121,11 +120,13 @@ function Index(
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
-                {item.options.map((option) => (
-                  <SelectItem value={option.key} key={option.key}>
-                    {option.title}
-                  </SelectItem>
-                ))}
+                {item.options
+                  .filter((option) => option.key !== "")
+                  .map((option) => (
+                    <SelectItem value={option.key} key={option.key}>
+                      {option.title}
+                    </SelectItem>
+                  ))}
               </SelectGroup>
             </SelectContent>
           </Select>
