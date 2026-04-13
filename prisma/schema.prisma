@@ -90,3 +90,23 @@ model RoleMenu {
   roleId String
   menuId String
 }
+
+model ProductCategory {
+  id          String   @id @default(cuid())
+  name        String
+  code        String   @unique
+  description String?
+  parentId    String?
+  level       Int      @default(1)
+  sortOrder   Int      @default(0)
+  status      String   @default("0") @db.Char(1)
+  icon        String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  parent   ProductCategory?  @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: Cascade)
+  children ProductCategory[] @relation("CategoryHierarchy")
+
+  @@index([parentId])
+  @@index([level])
+}
