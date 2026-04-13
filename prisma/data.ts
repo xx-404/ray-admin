@@ -3,7 +3,7 @@ export const users: Prisma.UserCreateInput[] = [
   {
     id: "clrhmuys30000qn1cq1whkroz",
     username: "admin",
-    password: "e6e061838856bf47e1de730719fb2609",//admin@123
+    password: "e6e061838856bf47e1de730719fb2609",
     email: "admin@123.com",
     emailVerified: null,
     image: null,
@@ -12,7 +12,7 @@ export const users: Prisma.UserCreateInput[] = [
   {
     id: "clrlokwig000d1jgx5kju70wf",
     username: "common",
-    password: "9efab2399c7c560b34de477b9aa0a465",//common
+    password: "9efab2399c7c560b34de477b9aa0a465",
     email: "common@123.com",
     emailVerified: null,
     image: null,
@@ -21,11 +21,77 @@ export const users: Prisma.UserCreateInput[] = [
   {
     id: "clrlol83k000e1jgxfb8xxdbe",
     username: "test",
-    password: "098f6bcd4621d373cade4e832627b4f6",//test
+    password: "098f6bcd4621d373cade4e832627b4f6",
     email: "test@123.com",
     emailVerified: null,
     image: null,
     role: "test",
+  },
+];
+
+export const productCategories: Prisma.ProductCategoryCreateInput[] = [
+  {
+    id: "cat_electronics",
+    name: "电子产品",
+    code: "electronics",
+    parentId: null,
+    description: "电子产品分类",
+    sortOrder: 1,
+    status: "0",
+  },
+  {
+    id: "cat_electronics_phone",
+    name: "手机通讯",
+    code: "electronics_phone",
+    parentId: "cat_electronics",
+    description: "手机通讯产品",
+    sortOrder: 1,
+    status: "0",
+  },
+  {
+    id: "cat_electronics_computer",
+    name: "电脑办公",
+    code: "electronics_computer",
+    parentId: "cat_electronics",
+    description: "电脑办公产品",
+    sortOrder: 2,
+    status: "0",
+  },
+  {
+    id: "cat_home",
+    name: "家居用品",
+    code: "home",
+    parentId: null,
+    description: "家居用品分类",
+    sortOrder: 2,
+    status: "0",
+  },
+  {
+    id: "cat_home_furniture",
+    name: "家具家装",
+    code: "home_furniture",
+    parentId: "cat_home",
+    description: "家具家装产品",
+    sortOrder: 1,
+    status: "0",
+  },
+  {
+    id: "cat_home_appliance",
+    name: "家电厨卫",
+    code: "home_appliance",
+    parentId: "cat_home",
+    description: "家电厨卫产品",
+    sortOrder: 2,
+    status: "0",
+  },
+  {
+    id: "cat_clothing",
+    name: "服装鞋包",
+    code: "clothing",
+    parentId: null,
+    description: "服装鞋包分类",
+    sortOrder: 3,
+    status: "0",
   },
 ];
 export const menus: Prisma.MenuCreateInput[] = [
@@ -106,6 +172,16 @@ export const menus: Prisma.MenuCreateInput[] = [
     icon: "Users",
     parent: "clrhkhx7z0000orkeqpuq6txt",
     order: 3,
+    menuType: "M",
+    status: "0",
+  },
+  {
+    id: "menu_product_category_001",
+    label: "产品分类",
+    key: "/main/system/product-category",
+    icon: "AlignJustify",
+    parent: "clrhkhx7z0000orkeqpuq6txt",
+    order: 4,
     menuType: "M",
     status: "0",
   },
@@ -228,5 +304,10 @@ export const ruleMenus: Prisma.RoleMenuCreateInput[] = [
     id: "clrloawa9000c1jgx0uc18b7t",
     roleId: "admin",
     menuId: "/main/com",
+  },
+  {
+    id: "rule_menu_product_category_admin",
+    roleId: "admin",
+    menuId: "/main/system/product-category",
   },
 ];

@@ -2,6 +2,7 @@ import { createTRPCRouter } from "@/server/api/trpc";
 import { userRouter } from "@/server/api/routers/user";
 import { menuRouter } from "@/server/api/routers/menu";
 import { roleRouter } from "@/server/api/routers/role";
+import { productCategoryRouter } from "@/server/api/routers/product-category";
 
 /**
  * This is the primary router for your server.
@@ -11,7 +12,8 @@ import { roleRouter } from "@/server/api/routers/role";
 export const appRouter = createTRPCRouter({
   user: userRouter,
   menu: menuRouter,
-  role: roleRouter
+  role: roleRouter,
+  productCategory: productCategoryRouter,
 });
 
 // export type definition of API

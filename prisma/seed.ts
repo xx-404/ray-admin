@@ -1,40 +1,59 @@
 import { PrismaClient } from "@prisma/client";
-import { menus, roles, users, ruleMenus } from "./data";
+import { menus, roles, users, ruleMenus, productCategories } from "./data";
 
 const prisma = new PrismaClient();
 
 async function main() {
-  await Promise.all(
-    users.map(async (user) => {
-      await prisma.user.create({
-        data: user,
-      });
-    }),
-  );
+  for (const user of users) {
+    await prisma.user.upsert({
+      where: { id: user.id },
+      update: user,
+      create: user,
+    });
+  }
 
-  await Promise.all(
-    menus.map(async (menu) => {
-      await prisma.menu.create({
-        data: menu,
-      });
-    }),
-  );
+  for (const menu of menus) {
+    await prisma.menu.upsert({
+      where: { key: menu.key },
+      update: menu,
+      create: menu,
+    });
+  }
 
-  await Promise.all(
-    roles.map(async (role) => {
-      await prisma.role.create({
-        data: role,
-      });
-    }),
-  );
+  for (const role of roles) {
+    await prisma.role.upsert({
+      where: { roleKey: role.roleKey },
+      update: role,
+      create: role,
+    });
+  }
 
-  await Promise.all(
-    ruleMenus.map(async (roleMenu) => {
-      await prisma.roleMenu.create({
-        data: roleMenu,
-      });
-    }),
-  );
+  for (const roleMenu of ruleMenus) {
+    await prisma.roleMenu.upsert({
+      where: { id: roleMenu.id },
+      update: roleMenu,
+      create: roleMenu,
+    });
+  }
+
+  const parentCategories = productCategories.filter((c) => !c.parentId);
+  const childCategories = productCategories.filter((c) => c.parentId);
+
+  for (const category of parentCategories) {
+    await prisma.productCategory.upsert({
+      where: { id: category.id },
+      update: category,
+      create: category,
+    });
+  }
+
+  for (const category of childCategories) {
+    await prisma.productCategory.upsert({
+      where: { id: category.id },
+      update: category,
+      create: category,
+    });
+  }
 }
 
 main()
