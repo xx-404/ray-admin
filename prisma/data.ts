@@ -110,6 +110,16 @@ export const menus: Prisma.MenuCreateInput[] = [
     status: "0",
   },
   {
+    id: "clrk0mq8y00005mcimjvdi8iy",
+    label: "产品分类",
+    key: "/main/system/product-category",
+    icon: "Tags",
+    parent: "clrhkhx7z0000orkeqpuq6txt",
+    order: 4,
+    menuType: "M",
+    status: "0",
+  },
+  {
     id: "clrhkhx7z0000orkeqpuq6txt",
     label: "系统管理",
     key: "/system",
@@ -228,5 +238,98 @@ export const ruleMenus: Prisma.RoleMenuCreateInput[] = [
     id: "clrloawa9000c1jgx0uc18b7t",
     roleId: "admin",
     menuId: "/main/com",
+  },
+  {
+    id: "clrkictjr000g4cjzo6h47hi7",
+    roleId: "admin",
+    menuId: "/main/system/product-category",
+  },
+];
+
+// 产品分类初始化数据 - 使用 UncheckedCreateInput 来允许直接设置 parentId
+export const productCategories: Prisma.ProductCategoryUncheckedCreateInput[] = [
+  // 一级分类 - 电子产品
+  {
+    id: "cat001",
+    name: "电子产品",
+    code: "ELECTRONICS",
+    description: "各类电子数码产品",
+    parentId: null,
+    level: 1,
+    sortOrder: 1,
+    status: "0",
+    icon: "Smartphone",
+  },
+  // 二级分类 - 手机通讯
+  {
+    id: "cat001001",
+    name: "手机通讯",
+    code: "MOBILE_PHONE",
+    description: "智能手机、通讯设备",
+    parentId: "cat001",
+    level: 2,
+    sortOrder: 1,
+    status: "0",
+    icon: "Phone",
+  },
+  // 二级分类 - 电脑办公
+  {
+    id: "cat001002",
+    name: "电脑办公",
+    code: "COMPUTER_OFFICE",
+    description: "电脑、笔记本、办公设备",
+    parentId: "cat001",
+    level: 2,
+    sortOrder: 2,
+    status: "0",
+    icon: "Laptop",
+  },
+  // 一级分类 - 家居用品
+  {
+    id: "cat002",
+    name: "家居用品",
+    code: "HOME_GOODS",
+    description: "家居生活相关产品",
+    parentId: null,
+    level: 1,
+    sortOrder: 2,
+    status: "0",
+    icon: "Home",
+  },
+  // 二级分类 - 家具家装
+  {
+    id: "cat002001",
+    name: "家具家装",
+    code: "FURNITURE",
+    description: "家具、家装材料",
+    parentId: "cat002",
+    level: 2,
+    sortOrder: 1,
+    status: "0",
+    icon: "Sofa",
+  },
+  // 二级分类 - 家电厨卫
+  {
+    id: "cat002002",
+    name: "家电厨卫",
+    code: "APPLIANCES",
+    description: "家用电器、厨卫设备",
+    parentId: "cat002",
+    level: 2,
+    sortOrder: 2,
+    status: "0",
+    icon: "Refrigerator",
+  },
+  // 一级分类 - 服装鞋包
+  {
+    id: "cat003",
+    name: "服装鞋包",
+    code: "CLOTHING",
+    description: "服装、鞋帽、箱包",
+    parentId: null,
+    level: 1,
+    sortOrder: 3,
+    status: "0",
+    icon: "Shirt",
   },
 ];
