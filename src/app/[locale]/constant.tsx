@@ -25,6 +25,7 @@ import {
   Dock,
   Logs,
   AlignJustify,
+  Layers,
   LucideProps,
 } from "lucide-react";
 import { ForwardRefExoticComponent, ReactNode, RefAttributes } from "react";
@@ -70,4 +71,5 @@ export const MENU_ICONS: {
   { name: "Dock", icon: Dock },
   { name: "Logs", icon: Logs },
   { name: "AlignJustify", icon: AlignJustify },
+  { name: "Layers", icon: Layers },
 ];

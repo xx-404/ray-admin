@@ -1,5 +1,5 @@
 import { PrismaClient } from "@prisma/client";
-import { menus, roles, users, ruleMenus } from "./data";
+import { menus, roles, users, ruleMenus, productCategories } from "./data";
 
 const prisma = new PrismaClient();
 
@@ -32,6 +32,25 @@ async function main() {
     ruleMenus.map(async (roleMenu) => {
       await prisma.roleMenu.create({
         data: roleMenu,
+      });
+    }),
+  );
+
+  const level1Categories = productCategories.filter((c) => c.level === 1);
+  const level2Categories = productCategories.filter((c) => c.level === 2);
+
+  await Promise.all(
+    level1Categories.map(async (category) => {
+      await prisma.productCategory.create({
+        data: category,
+      });
+    }),
+  );
+
+  await Promise.all(
+    level2Categories.map(async (category) => {
+      await prisma.productCategory.create({
+        data: category,
       });
     }),
   );
